@@ -11,7 +11,7 @@ $ curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo && ch
 $ export PATH=~/bin:$PATH
 $ mkdir optee-qemuv8-3.4.0 && cd optee-qemuv8-3.4.0 && \
   repo init -q -u https://github.com/OP-TEE/manifest.git -m qemu_v8.xml -b 3.4.0 && \
-  repo sync -j4 --no-clone-bundle
+  repo sync --no-clone-bundle
 ```
 
 Build OP-TEE for QEMU ARMv8 and images.

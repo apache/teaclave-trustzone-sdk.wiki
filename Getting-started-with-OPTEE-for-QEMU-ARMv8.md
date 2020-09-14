@@ -23,11 +23,13 @@ $ make -j2 toolchains && \
 ```
 
 Create a shared folder to share example host apps and TAs with QEMU guest system.
-
 ```sh
 $ mkdir shared_folder
+$ (cd /project/root/dir/ && make examples-install)
 $ cp -r /project/root/dir/out/* shared_folder/
 ```
+Note: the path `/project/root/dir/` should be replaced as the root directory of your local project "rust-optee-trustzone-sdk".
+
 
 Run QEMU.
 

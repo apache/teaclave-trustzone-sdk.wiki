@@ -1,3 +1,5 @@
+This Wiki page summarizes the necessary steps of preparing an OP-TEE enabled QEMU environment and executing the compiled programs of our SDK. You may also check [OP-TEE documentation](https://optee.readthedocs.io/en/latest/building/devices/qemu.html#qemu-v8) to find more information about setting up the QEMU or introduction of OP-TEE project. 
+
 To run examples on the QEMU ARMv8 emulator, we need first build OP-TEE for QEMU
 ARMv8. You can install dependencies with this
 [instruction](https://optee.readthedocs.io/en/latest/building/prerequisites.html)

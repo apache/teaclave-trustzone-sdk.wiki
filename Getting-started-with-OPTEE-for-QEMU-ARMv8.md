@@ -23,13 +23,13 @@ $ make -j2 toolchains && \
 ```
 
 Create a shared folder to share example host apps and TAs with QEMU guest system.
+
+Note: the path `/project/root/dir/` should be replaced as the root directory of your local project "rust-optee-trustzone-sdk".
 ```sh
 $ mkdir shared_folder
 $ (cd /project/root/dir/ && make examples-install)
 $ cp -r /project/root/dir/out/* shared_folder/
 ```
-Note: the path `/project/root/dir/` should be replaced as the root directory of your local project "rust-optee-trustzone-sdk".
-
 
 Run QEMU.
 
@@ -37,12 +37,13 @@ Run QEMU.
 $ make run-only QEMU_VIRTFS_ENABLE=y QEMU_VIRTFS_HOST_DIR=$(pwd)/shared_folder
 ```
 
-Mount shared folder in QEMU guest system (username: root).
+After the QEMU has been booted, you need to mount the shared folder in QEMU guest system (username: root), in order to access the compiled CA/TA from QEMU.
 
 ```sh
 $ mkdir shared && mount -t 9p -o trans=virtio host shared
 ```
-Copy TAs to corresponding directory.
+
+Also, the passed-in TA should be copied to the corresponding directory for the secure-world to execute.
 
 ```sh
 $ cd shared && cp ta/*.ta /lib/optee_armtz/
